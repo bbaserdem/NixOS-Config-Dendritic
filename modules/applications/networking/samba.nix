@@ -208,6 +208,8 @@
         samba = {
           enable = true;
           openFirewall = true;
+          # Disable old compat layer because of boot issues
+          nmbd.enable = false;
 
           settings = {
             # Global settings

@@ -14,9 +14,21 @@ Videos are generally kept in `~/Videos` directory as the xdg compliant path.
 
 ## Software
 
-I don't have much yet; but I'm recommended;
+Currently WIP to setup and use.
 
+The **arr** stack; tools that work with each other.
+
+- [ ] `prowlarr`: Keeps a list of torrent indexers and usenet stuff.
+      Allows searching for media across the interfaces.
+- [ ] `radarr`: Movie collection manager; used for organizing movies.
+- [ ] `tdarr`:
 - `tdarr`, `radarr`, `sonarr`, `bazarr` and `prowlarr` suite for organizing.
 - `mediaelch` for tagging.
 - `shoko` for organizing anime.
 - `stash` for organizing adult films.
+
+# Video Stack
+
+## Movies
+
+Movie

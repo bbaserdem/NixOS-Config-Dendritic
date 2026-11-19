@@ -8,8 +8,6 @@ Documentation includes this flake, how I use software etc.
 ### Current tasks
 
 - Od ata syncronization
-- Sync the new BOOX and get it working
-- Reinstall su-ana
 - Create and setup ben-abuyah
 - QMK overhaul; redo and refresh
 - Documentation of keyboards in system-docs
@@ -17,12 +15,7 @@ Documentation includes this flake, how I use software etc.
 - Picard config should be finalized, exported and shipped with flake
 - For od-ata redo and recreate the vpn torrent container
 - Stop video synching to yertengri (running out of space)
-- Get mango and noctalia working and as a daily driver
-  - noctalia for shell integration
-  - wallet implementation for desktop-integrated secret management
-  - kanshi for hotswap monitor management
-  - integrate noctalia and power management for proper behavior
-  - options for app launcher and menu
+- Mango monitor management
 - Switch to firewalld across devices
 - Deploy-rs for local one-hit update all computers workflow
 

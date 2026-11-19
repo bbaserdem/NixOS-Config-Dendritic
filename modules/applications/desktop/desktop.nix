@@ -55,8 +55,16 @@
         host,
         user,
       }: {
-        # Stub, no real content for now
         name = "desktop(${user.userName}@${host.name})";
+        homeManager = {...}: {
+          config = {
+            # Fix for tray icon race condition that
+            systemd.user.targets.tray.Unit = {
+              PartOf = ["graphical-session.target"];
+              StopWhenUnneeded = true;
+            };
+          };
+        };
       };
 
       # Policy for adding base aspect to user scope
