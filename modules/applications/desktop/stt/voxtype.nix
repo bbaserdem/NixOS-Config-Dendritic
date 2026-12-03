@@ -334,12 +334,8 @@
               streaming = false;
             };
           };
-          # The voxtype package; needs 1.1.0 which is in unstable
-          # TODO: Upstream packaging issue; remove when fixed
-          # https://github.com/NixOS/nixpkgs/pull/585434
-          package = pkgs.unstable.voxtype-vulkan.overrideAttrs (old: {
-            buildInputs = (old.buildInputs or []) ++ [pkgs.unstable.sqlite];
-          });
+          # The voxtype package; needs 1.1.0
+          package = pkgs.voxtype-vulkan;
         };
       };
     };
@@ -351,10 +347,6 @@
       ...
     }: {
       key = "voxtype-settings#homeManager";
-      # TODO: hm module is on unstable; mainline after 26.11
-      imports = [
-        "${inputs.home-manager-unstable}/modules/services/voxtype.nix"
-      ];
       # Module is linux only; forces systemd units
       config = lib.mkIf (pkgs.stdenv.hostPlatform.isLinux) {
         # Configuring the service

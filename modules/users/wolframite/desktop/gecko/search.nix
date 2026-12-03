@@ -210,6 +210,30 @@
             updateInterval = 24 * 60 * 60 * 1000;
             definedAliases = ["@ge"];
           };
+          "Github" = {
+            urls = [{template = "https://github.com/search?q={searchTerms}";}];
+            icon = "https://github.com/favicon.ico";
+            updateInterval = 24 * 60 * 60 * 1000;
+            definedAliases = ["@gh"];
+          };
+          "Github Repo" = {
+            urls = [{template = "https://github.com/{searchTerms}";}];
+            icon = "https://github.com/favicon.ico";
+            updateInterval = 24 * 60 * 60 * 1000;
+            definedAliases = ["@gr"];
+          };
+          "Gitlab" = {
+            urls = [{template = "https://gitlab.com/search?search={searchTerms}";}];
+            icon = "https://gitlab.com/favicon.ico";
+            updateInterval = 24 * 60 * 60 * 1000;
+            definedAliases = ["@gl"];
+          };
+          "Codeberg Repo Search" = {
+            urls = [{template = "https://codeberg.org/?repo-search-query={searchTerms}";}];
+            icon = "https://codeberg.org/favicon.ico";
+            updateInterval = 24 * 60 * 60 * 1000;
+            definedAliases = ["@cb"];
+          };
         };
       };
     };

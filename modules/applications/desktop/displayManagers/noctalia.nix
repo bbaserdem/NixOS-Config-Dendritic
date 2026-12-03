@@ -25,10 +25,9 @@
           };
           # Stylix theming integration
           stylix = {
-            # TODO: This is 26.11 release feature; uncomment after updating
-            # targets.noctalia = {
-            #   enable = true;
-            # };
+            targets.noctalia = {
+              enable = true;
+            };
           };
         };
       };
@@ -39,10 +38,6 @@
   flake.modules = {
     nixos.noctalia = {pkgs, ...}: {
       key = "noctalia#nixos";
-      # TODO: Pull noctalia module from 26.11; remove after migration
-      imports = [
-        "${inputs.nixpkgs-unstable}/nixos/modules/programs/wayland/noctalia.nix"
-      ];
       config = {
         programs.noctalia = {
           enable = true;
@@ -65,10 +60,6 @@
         && (args.osConfig.programs.noctalia.enable or false);
     in {
       key = "noctalia#homeManager";
-      # TODO: Pull noctalia module from 26.11; remove after migration
-      imports = [
-        "${inputs.home-manager-unstable}/modules/programs/noctalia/default.nix"
-      ];
       config = lib.mkMerge [
         ( # OS config from above
           lib.optionalAttrs noctaliaIsNixosModule {

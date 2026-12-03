@@ -14,15 +14,14 @@
         provides.software = {host}: {
           name = "system/macos/software(@${host.name})";
           darwin = {lib, ...}: {
-            imports = [
-              inputs.self.modules.darwin.macos-homebrew
-              # inputs.self.modules.darwin.macos-mas
+            imports = with inputs.self.modules.darwin; [
+              macos-homebrew
+              macos-mas
             ];
             config = lib.mkIf (host.primaryUser != null) {
               # Brew needs a primary user set
               homebrew.user = host.primaryUser;
-              # TODO: This feature comes in 26.11 nix-darwin
-              # programs.mas.user = host.primaryUser;
+              programs.mas.user = host.primaryUser;
             };
           };
         };
@@ -43,10 +42,6 @@
           enableFishIntegration = true;
           enableZshIntegration = true;
           # Also allow managing app store installations
-          # TODO: not needed, remove in 26.11
-          brews = [
-            "mas"
-          ];
           # General behavior
           global = {
             # Always auto-update on commands
@@ -69,7 +64,6 @@
         };
       };
     };
-    # TODO: This module exists in darwin 26.11 branch right now only
     macos-mas = {...}: {
       key = "macos-mas#darwin";
       config = {

@@ -138,8 +138,15 @@
           # No mango stylix target yet
           stylix = {...}: {
             targets = {
-              # TODO: Noctalia is 26.11 release feature; uncomment after updating
-              # noctalia.enable = true;
+              noctalia = {
+                enable = true;
+                fonts.enable = true;
+                opacity.enable = true;
+                polarity.enable = true;
+                image.enable = true;
+                # Colors are pulled from wallpaper engine
+                colors.enable = false;
+              };
             };
           };
         };
@@ -153,8 +160,7 @@
       key = "mango#nixos";
       config = {
         programs = {
-          # TODO: In 26.11 mangowc is renamed to mango; fix during migration
-          mangowc = {
+          mango = {
             enable = true;
             package = pkgs.unstable.mango;
           };
@@ -190,10 +196,10 @@
         wayland.windowManager.mango = {
           # Enable config creation
           enable = true;
-          # Pull from osConfig if exists, if not use unstable (TODO: name change 26.11)
+          # Pull from osConfig if exists, if not use unstable
           package =
             if (args ? osConfig)
-            then args.osConfig.programs.mangowc.package
+            then args.osConfig.programs.mango.package
             else pkgs.unstable.mango;
           # Do not use systemd session; uwsm handles it
           systemd.enable = lib.mkForce false;

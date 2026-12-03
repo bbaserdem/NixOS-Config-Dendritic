@@ -38,7 +38,8 @@
 
             # Theme settings
             theme = {
-              # TODO: Remove when stylix updates to 26.11
+              # Noctalia has a stylix module;
+              # But I prefer wallpaper based theming to be done and dispatched
               source = lib.mkDefault "wallpaper";
               wallpaper_scheme = "vibrant";
               templates = {
@@ -163,7 +164,6 @@
               # App-pinning
               # pinned = ["firefox" "code" "kitty"];
               # Color and theme related settings
-              background_opacity = 0.88;
               shadow = false; # cast the global [shell.shadow]
               active_opacity = 1.0;
               inactive_opacity = 0.85;

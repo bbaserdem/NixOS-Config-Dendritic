@@ -23,7 +23,7 @@
 
   config = {
     # Nixpkgs version to use
-    nixpkgs.version = "26.05";
+    nixpkgs.version = "26.11";
 
     # Nix formatter for this flake
     perSystem = {pkgs, ...}: {
