@@ -196,10 +196,12 @@
       key = "nixos-dm#nixos";
       config = {
         # Application of the selected options
-        services.displayManager.gdm.enable = lib.mkOverride 950 false;
-        services.displayManager.sddm.enable = lib.mkOverride 950 false;
-        programs.regreet.enable = lib.mkOverride 950 false;
-        services.displayManager.plasma-login-manager.enable = lib.mkOverride 950 false;
+        services.displayManager = {
+          gdm.enable = lib.mkOverride 950 false;
+          sddm.enable = lib.mkOverride 950 false;
+          regreet.enable = lib.mkOverride 950 false;
+          plasma-login-manager.enable = lib.mkOverride 950 false;
+        };
       };
     };
     nixos-gdm = {lib, ...}: {
@@ -239,7 +241,7 @@
     nixos-regreet = {lib, ...}: {
       key = "nixos-regreet#nixos";
       config = {
-        programs.regreet = {
+        services.displayManager.regreet = {
           enable = lib.mkOverride 900 true;
         };
       };

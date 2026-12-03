@@ -85,10 +85,6 @@
   # Module
   flake.modules.homeManager.secretspec-settings = {lib, ...}: {
     key = "secretspec-settings#homeManager";
-    # TODO; Secretspec module isn't present on 26.05; after migration remove this
-    imports = [
-      "${inputs.home-manager-unstable}/modules/programs/secretspec.nix"
-    ];
     config = {
       programs.secretspec = {
         # We don't want global package available everywhere; just want global config

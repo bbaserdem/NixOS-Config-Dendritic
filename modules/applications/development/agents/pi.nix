@@ -30,10 +30,6 @@
     ...
   }: {
     key = "agents-pi#homeManager";
-    # TODO; Pi module isn't present on 26.05; after migration remove this
-    imports = [
-      "${inputs.home-manager-unstable}/modules/programs/pi-coding-agent.nix"
-    ];
     config = {
       programs.pi-coding-agent = {
         enable = true;

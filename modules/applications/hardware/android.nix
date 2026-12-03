@@ -134,10 +134,9 @@
         home.packages = with pkgs; (
           [
           ]
-          ++ ( # go-mtpfs, and mtpfs is broken on darwin
+          ++ ( # go-mtpfs is broken on darwin
             lib.optionals pkgs.stdenv.hostPlatform.isLinux [
               go-mtpfs
-              mtpfs
             ]
           )
         );

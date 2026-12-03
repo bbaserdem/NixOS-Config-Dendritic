@@ -58,10 +58,8 @@
           };
           # Dwindle layout (bspwm like)
           dwindle = {
-            smart = {
-              resize = 1;
-              split = 1;
-            };
+            # Smart split depends on mouse cursor; which is annoying
+            smart.split = 0;
             split.ratio = 0.5;
             drop_simple_split = 1;
             manual_split = 0;

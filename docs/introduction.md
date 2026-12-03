@@ -8,6 +8,7 @@ Documentation includes this flake, how I use software etc.
 ### Current tasks
 
 - Od ata syncronization
+- Media and syncthing overhaul; new media layout.
 - Create and setup ben-abuyah
 - QMK overhaul; redo and refresh
 - Documentation of keyboards in system-docs
@@ -18,6 +19,22 @@ Documentation includes this flake, how I use software etc.
 - Mango monitor management
 - Switch to firewalld across devices
 - Deploy-rs for local one-hit update all computers workflow
+
+### New things to check out in 26.11
+
+- XDG directory spec arrived to nixos
+- bootvine might be nice to have
+- ghostfolio seems like companion to firefly-iii
+- portmaster might be nice; but might not be required
+- btrfs-heatmap is available now
+- devenv added to nixos modules
+- moonlight nixos module added
+- minuspod is a podcast server that filters ads using llms might be good.
+- vlc got a nixos module
+- intel low power mode daemon is added
+- koito is apparently a scrobbler; might be nice
+- oo7 is here as desktop-agnostic secret service provider
+- there is a porn-vault module; maybe check it out instead of the other thing?
 
 ### General task list
 

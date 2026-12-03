@@ -270,7 +270,6 @@
       key = "nixos-bootloader#nixos";
       config = {
         boot = {
-          initrd.systemd.enable = true;
           loader = {
             efi = {
               canTouchEfiVariables = true;

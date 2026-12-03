@@ -21,7 +21,10 @@ in
     ];
 
     makeWrapperArgs = [
-      "--prefix PATH : ${pkgs.lib.makeBinPath [pkgs.ffmpeg]}"
+      "--prefix"
+      "PATH"
+      ":"
+      (pkgs.lib.makeBinPath [pkgs.ffmpeg])
     ];
 
     nativeCheckInputs = [

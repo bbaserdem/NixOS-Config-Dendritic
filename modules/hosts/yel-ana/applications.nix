@@ -19,7 +19,8 @@
         documents
         documents._.calibre
         documents._.okular
-        documents._.zotero
+        # TODO: Broken on nixpkgs; check if fixed
+        # documents._.zotero
         documents._.foliate
         documents._.newsboat
         documents._.obsidian

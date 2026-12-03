@@ -49,6 +49,7 @@
           # Enable kdeconnect
           programs.kdeconnect = {
             enable = true;
+            openFirewall = true;
           };
         }
         ( # If there is gnome, and no plasma, we will switch to gsconnect
