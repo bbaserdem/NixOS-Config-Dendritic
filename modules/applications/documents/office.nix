@@ -50,7 +50,7 @@
           [
           ]
           ++ (lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-            libreoffice-qt-fresh
+            libreoffice-qt
           ])
         );
       };

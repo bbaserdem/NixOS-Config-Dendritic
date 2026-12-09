@@ -142,7 +142,7 @@
       };
     };
     stylix = {
-      url = "github:nix-community/stylix/master";
+      url = "github:nix-community/stylix/release-26.11";
       inputs = {
         base16.follows = "base16";
         flake-parts.follows = "flake-parts";

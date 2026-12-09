@@ -2,17 +2,11 @@
 {lib, ...}: {
   den = {
     # Establish defaults as a schema module
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        # Description string; full name
-        fullName = "Batuhan Başerdem";
-        # Default user icon
-        profile.icon = lib.mkDefault "skull";
-      };
+    users.wolframite = {
+      # Description string; full name
+      fullName = "Batuhan Başerdem";
+      # Default user icon
+      profile.icon = lib.mkDefault "skull";
     };
 
     # Host Specific implementations

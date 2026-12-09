@@ -71,7 +71,6 @@
             enable = true;
             support32Bit = true; # Might need disabling in i864; openblas rebuild?
           };
-          jack.enable = true;
           wireplumber.enable = true;
         };
       };

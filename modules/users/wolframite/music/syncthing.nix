@@ -15,25 +15,19 @@ in {
     '';
   in {
     # Establish defaults for wolframite user
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        mediaDirs.${dirName}.sync = {
-          enable = lib.mkDefault true;
-          ignore = {
-            external = lib.mkDefault false;
-            text = ''
-              // Ignore mpdignore files; we do this with home-manager
-              .mpdignore
+    users.wolframite.mediaDirs.${dirName} = {
+      sync = {
+        enable = lib.mkDefault true;
+        ignore = {
+          external = lib.mkDefault false;
+          text = ''
+            // Ignore mpdignore files; we do this with home-manager
+            .mpdignore
 
-              // Apple bullshit; recurses
-              /Music
-              /Music/*
-            '';
-          };
+            // Apple bullshit; recurses
+            /Music
+            /Music/*
+          '';
         };
       };
     };

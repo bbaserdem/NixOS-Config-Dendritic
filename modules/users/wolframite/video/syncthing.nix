@@ -4,22 +4,16 @@
 in {
   den = {
     # Establish defaults for wolframite user
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        mediaDirs.${dirName}.sync = {
-          enable = lib.mkDefault true;
-          ignore = {
-            external = lib.mkDefault false;
-            text = ''
-              // Apple bullshit
-              /TV
-              /TV/*
-            '';
-          };
+    users.wolframite.mediaDirs.${dirName} = {
+      sync = {
+        enable = lib.mkDefault true;
+        ignore = {
+          external = lib.mkDefault false;
+          text = ''
+            // Apple bullshit
+            /TV
+            /TV/*
+          '';
         };
       };
     };

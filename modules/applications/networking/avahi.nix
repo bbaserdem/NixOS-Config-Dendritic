@@ -62,20 +62,23 @@
         openFirewall = true;
         # Enable DNS resolution by us as well
         nssmdns4 = true;
-        # Publishing rules
-        publish = {
-          # Enable publishing, these are all mkDefault so can be overridden at host level
-          enable = lib.mkDefault true;
-          # Publish us as <hostname>.local
-          addresses = lib.mkDefault true;
-          # Don't need to advertise as a desktop computer; off by default
-          workstation = lib.mkDefault false;
-          # Allow users to publish avahi service files
-          userServices = lib.mkDefault true;
-          # Don't leak hardware info to the network
-          hinfo = lib.mkDefault false;
-          # Tell services that .local is a domain worth browsing for services
-          domain = true;
+        # Avahi generic settings
+        settings = {
+          # Publishing rules
+          publish = {
+            # Enable publishing, these are all mkDefault so can be overridden at host level
+            disable-publishing = lib.mkDefault false;
+            # Allow users to publish avahi service files
+            disable-user-service-publishing = lib.mkDefault false;
+            # Publish us as <hostname>.local
+            publish-addresses = lib.mkDefault true;
+            # Don't need to advertise as a desktop computer; off by default
+            publish-workstation = lib.mkDefault false;
+            # Don't leak hardware info to the network
+            publish-hinfo = lib.mkDefault false;
+            # Tell services that .local is a domain worth browsing for services
+            publish-domain = true;
+          };
         };
       };
     };

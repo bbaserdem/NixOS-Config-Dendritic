@@ -23,7 +23,7 @@
       plugins = [
         "fetchart"
         "embedart"
-        # "filetote"
+        "filetote"
         "thumbnails"
       ];
 
@@ -61,68 +61,68 @@
       };
 
       # Non-album art file movement
-      # filetote = {
-      #   # Behavior
-      #   print_ignored = true;
-      #   duplicate_action = "merge";
-      #   # Collect all recognized media
-      #   extensions = builtins.concatMap (builtins.map (e: ".${e}")) [
-      #     # Document files
-      #     documentExtensions
-      #     # Image files
-      #     imageExtensions
-      #   ];
-      #   paths =
-      #     {
-      #       # Unpaired non-artwork files
-      #       "filetote:default" = "$albumpath/Extra/$old_filename";
-      #       # Track-matched sidecards
-      #       "filetote-pairing:default" = "$albumpath/$medianame_new";
-      #     }
-      #     // (
-      #       # Album artwork should remain in the main album directory
-      #       imageExtensions
-      #       |> builtins.map (
-      #         e:
-      #           lib.nameValuePair
-      #           "ext:.${e}"
-      #           "$albumpath/$old_filename"
-      #       )
-      #       |> builtins.listToAttrs
-      #     );
-      #   patterns = {
-      #     artwork = [
-      #       "[Aa]rtwork/"
-      #       "[Bb]ooklet/"
-      #       "[Ss]cans/"
-      #     ];
-      #   };
-      #   # Enable track-file pairing
-      #   pairing = {
-      #     enabled = true;
-      #     pairing_only = false;
-      #     extensions = [
-      #       ".*"
-      #     ];
-      #   };
-      #   exclude = {
-      #     filenames =
-      #       # Generic OS shit
-      #       [
-      #         ".DS_Store"
-      #         "Thumbs.db"
-      #         ".directory"
-      #       ]
-      #       # Don't interfere with fetchart
-      #       ++ (builtins.map (e: "cover.${e}") imageExtensions);
-      #     # Explicitly rule out non-useful data
-      #     extensions = [
-      #       ".m3u"
-      #       ".m3u8"
-      #       ".db"
-      #     ];
-      #   };
-      # };
+      filetote = {
+        # Behavior
+        print_ignored = true;
+        duplicate_action = "merge";
+        # Collect all recognized media
+        extensions = builtins.concatMap (builtins.map (e: ".${e}")) [
+          # Document files
+          documentExtensions
+          # Image files
+          imageExtensions
+        ];
+        paths =
+          {
+            # Unpaired non-artwork files
+            "filetote:default" = "$albumpath/Extra/$old_filename";
+            # Track-matched sidecards
+            "filetote-pairing:default" = "$albumpath/$medianame_new";
+          }
+          // (
+            # Album artwork should remain in the main album directory
+            imageExtensions
+            |> builtins.map (
+              e:
+                lib.nameValuePair
+                "ext:.${e}"
+                "$albumpath/$old_filename"
+            )
+            |> builtins.listToAttrs
+          );
+        patterns = {
+          artwork = [
+            "[Aa]rtwork/"
+            "[Bb]ooklet/"
+            "[Ss]cans/"
+          ];
+        };
+        # Enable track-file pairing
+        pairing = {
+          enabled = true;
+          pairing_only = false;
+          extensions = [
+            ".*"
+          ];
+        };
+        exclude = {
+          filenames =
+            # Generic OS shit
+            [
+              ".DS_Store"
+              "Thumbs.db"
+              ".directory"
+            ]
+            # Don't interfere with fetchart
+            ++ (builtins.map (e: "cover.${e}") imageExtensions);
+          # Explicitly rule out non-useful data
+          extensions = [
+            ".m3u"
+            ".m3u8"
+            ".db"
+          ];
+        };
+      };
     };
   };
 }

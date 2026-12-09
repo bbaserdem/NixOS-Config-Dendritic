@@ -20,7 +20,7 @@
         documents._.calibre
         documents._.okular
         # TODO: Broken on nixpkgs; check if fixed
-        # documents._.zotero
+        documents._.zotero
         documents._.foliate
         documents._.newsboat
         documents._.obsidian

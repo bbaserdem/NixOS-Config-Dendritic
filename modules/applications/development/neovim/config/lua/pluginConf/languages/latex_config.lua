@@ -35,6 +35,7 @@ local M = {
         "Underfull",
         "Overfull",
         "Float too large",
+        "overridden by latexmkrc",
       }
     end,
   },

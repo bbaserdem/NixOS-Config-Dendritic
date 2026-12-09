@@ -5,65 +5,59 @@
 in {
   den = {
     # Establish defaults for wolframite user
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        mediaDirs.${dirName}.sync = {
-          enable = lib.mkDefault true;
-          ignore = {
-            external = lib.mkDefault false;
-            text = ''
-              // Do not track obsidian workspace files
-              .obsidian/workspace.json
-              .obsidian/workspace-mobile.json
+    users.wolframite.mediaDirs.${dirName} = {
+      sync = {
+        enable = lib.mkDefault true;
+        ignore = {
+          external = lib.mkDefault false;
+          text = ''
+            // Do not track obsidian workspace files
+            .obsidian/workspace.json
+            .obsidian/workspace-mobile.json
 
-              // Do not track auxillary latex files
-              (?d)*.aux
-              (?d)*.bbl
-              (?d)*.bcl
-              (?d)*.bcf
-              (?d)*.blg
-              (?d)*.fdb_latexmk
-              (?d)*.fls
-              (?d)*.lof
-              (?d)*.log
-              (?d)*.run.xml
-              (?d)*.run.toc
-              (?d)*.toc
-              (?d)*.out
-              (?d)*.synctex.gz
-              (?d)*.xdv
+            // Do not track auxillary latex files
+            (?d)*.aux
+            (?d)*.bbl
+            (?d)*.bcl
+            (?d)*.bcf
+            (?d)*.blg
+            (?d)*.fdb_latexmk
+            (?d)*.fls
+            (?d)*.lof
+            (?d)*.log
+            (?d)*.run.xml
+            (?d)*.run.toc
+            (?d)*.toc
+            (?d)*.out
+            (?d)*.synctex.gz
+            (?d)*.xdv
 
-              // Calibre; keep things in general but ignore sqlite runtime
-              (?d)/Books/metadata.{db-journal,db-wal,db-shm}
-              (?d)/Books/.calnotes/notes.{db-journal,db-wal,db-shm}
-              (?d)/Books/full-text-search.db
-              (?d)/Books/full-text-search.db-*
-              (?d)/Books/.caltrash
-              !/Books
+            // Calibre; keep things in general but ignore sqlite runtime
+            (?d)/Books/metadata.{db-journal,db-wal,db-shm}
+            (?d)/Books/.calnotes/notes.{db-journal,db-wal,db-shm}
+            (?d)/Books/full-text-search.db
+            (?d)/Books/full-text-search.db-*
+            (?d)/Books/.caltrash
+            !/Books
 
-              // Lots of apps deposit random files in Documents folder
-              // We want to follow a whitelist approach for folders
-              // For easy access documents; will be superceded by Paperless
-              !/Administration
-              // Calibre
-              !/Books
-              // Obsidian
-              !/Notes
-              // Zotero
-              !/Papers
-              // Staging directories
-              !/Sort
-              !/Staging
-              // Passwords
-              !/Vaults
-              // Ignore all top level directories not mentioned
-              /*/
-            '';
-          };
+            // Lots of apps deposit random files in Documents folder
+            // We want to follow a whitelist approach for folders
+            // For easy access documents; will be superceded by Paperless
+            !/Administration
+            // Calibre
+            !/Books
+            // Obsidian
+            !/Notes
+            // Zotero
+            !/Papers
+            // Staging directories
+            !/Sort
+            !/Staging
+            // Passwords
+            !/Vaults
+            // Ignore all top level directories not mentioned
+            /*/
+          '';
         };
       };
     };
@@ -77,7 +71,7 @@ in {
             // Whitelist
             // Passwords
             !/Vaults/Personal.kdbx
-                      
+                
             // Ignore EVERYTHING ELSE
             *
           '';

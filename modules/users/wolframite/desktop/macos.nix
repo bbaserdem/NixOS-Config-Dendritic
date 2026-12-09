@@ -55,7 +55,8 @@
                   {app = "${hmDir}/zoom.us.app/";}
                   {app = "/Applications/Google Chrome.app/";}
                   {app = "${hmDir}/LibreWolf.app/";}
-                  {app = "/Applications/legcord.app/";}
+                  # TODO: move to proper installed discord
+                  # {app = "/Applications/legcord.app/";}
                   {spacer = {small = true;};}
                 ]
                 ++ [{spacer = {small = true;};}]

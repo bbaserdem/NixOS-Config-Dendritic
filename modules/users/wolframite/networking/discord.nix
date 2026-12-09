@@ -43,7 +43,6 @@
             silentTyping.enable = true;
             voiceDownload.enable = true;
             voiceMessages.enable = true;
-            youtubeAdblock.enable = true;
           };
         };
       };

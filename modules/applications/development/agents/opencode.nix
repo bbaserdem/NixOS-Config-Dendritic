@@ -22,10 +22,11 @@
               ];
             };
             # Stylix theming
+            # TODO: Uses old v1 module, disabled until fixed in stylix
             stylix = {
               targets.opencode = {
-                enable = true;
-                colors.enable = true;
+                enable = false;
+                # colors.enable = true;
               };
             };
           };
@@ -63,6 +64,11 @@
 
           # Enable central mcp integration
           enableMcpIntegration = true;
+          # CLI settings
+          cli.theme = {
+            name = "system";
+            mode = "system";
+          };
 
           # Global settings
           settings = {

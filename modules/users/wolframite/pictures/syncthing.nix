@@ -4,26 +4,20 @@
 in {
   den = {
     # Establish defaults for wolframite user
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        mediaDirs.${dirName}.sync = {
-          enable = lib.mkDefault true;
-          ignore = {
-            external = lib.mkDefault false;
-            text = ''
-              // Apple bullshit
-              /Photos Library.photoslibrary
-              /Photos Library.photoslibrary/**
+    users.wolframite.mediaDirs.${dirName} = {
+      sync = {
+        enable = lib.mkDefault true;
+        ignore = {
+          external = lib.mkDefault false;
+          text = ''
+            // Apple bullshit
+            /Photos Library.photoslibrary
+            /Photos Library.photoslibrary/**
 
-              // Digicam trash folder
-              .dtrash
-              .dtrash/**
-            '';
-          };
+            // Digicam trash folder
+            .dtrash
+            .dtrash/**
+          '';
         };
       };
     };

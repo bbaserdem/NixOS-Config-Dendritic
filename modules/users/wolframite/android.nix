@@ -8,64 +8,54 @@
 in {
   den = {
     # Establish defaults for wolframite user
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        mediaDirs.${dirName} = {
-          location = "Shared/Android";
-          externalize = true;
-          # Syncthing settings
-          sync = {
-            enable = lib.mkDefault true;
-            ignore = {
-              external = lib.mkDefault false;
-              text = ''
-                // Ignore these directories very explicitly
-                /Android
-                /Android/**
-                /Music
-                /Music/**
-                /Documents
-                /Documents/**
-                              
-                // Whitelist some of use directories
+    users.wolframite.mediaDirs.${dirName} = {
+      # Syncthing settings
+      sync = {
+        enable = lib.mkDefault true;
+        ignore = {
+          external = lib.mkDefault false;
+          text = ''
+            // Ignore these directories very explicitly
+            /Android
+            /Android/**
+            /Music
+            /Music/**
+            /Documents
+            /Documents/**
+                  
+            // Whitelist some of use directories
 
-                // Basic android folders
-                !/Alarms
-                !/Alarms/**
-                !/Audiobooks
-                !/Audiobooks/**
-                !/Backups
-                !/Backups/**
-                !/Recordings
-                !/Recordings/**
-                !/Ringtones
-                !/Ringtones/**
+            // Basic android folders
+            !/Alarms
+            !/Alarms/**
+            !/Audiobooks
+            !/Audiobooks/**
+            !/Backups
+            !/Backups/**
+            !/Recordings
+            !/Recordings/**
+            !/Ringtones
+            !/Ringtones/**
 
-                // We keep phone downloads seperate from our system downloads
-                !/Download
-                !/Download/**
+            // We keep phone downloads seperate from our system downloads
+            !/Download
+            !/Download/**
 
-                // Same with videos; video library != videos from phone
-                !/Movies
-                !/Movies/**
-                !/Videos
-                !/Videos/**
+            // Same with videos; video library != videos from phone
+            !/Movies
+            !/Movies/**
+            !/Videos
+            !/Videos/**
 
-                // Same with pictures; TODO: this will integrate later
-                !/Pictures
-                !/Pictures/**
-                !/DCIM
-                !/DCIM/**
+            // Same with pictures; TODO: this will integrate later
+            !/Pictures
+            !/Pictures/**
+            !/DCIM
+            !/DCIM/**
 
-                // Ignore EVERYTHING ELSE, and ignore 
-                *
-              '';
-            };
-          };
+            // Ignore EVERYTHING ELSE, and ignore 
+            *
+          '';
         };
       };
     };

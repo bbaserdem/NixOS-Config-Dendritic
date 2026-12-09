@@ -9,9 +9,7 @@
     # Stylix is system-wide theming tool
     flake-file.inputs = {
       stylix = {
-        # TODO: Fix the URL once stylix has 26.11 release tag
-        # url = "github:nix-community/stylix/release-${config.nixpkgs.version}";
-        url = "github:nix-community/stylix/master";
+        url = "github:nix-community/stylix/release-${config.nixpkgs.version}";
         inputs = {
           base16.follows = "base16";
           flake-parts.follows = "flake-parts";

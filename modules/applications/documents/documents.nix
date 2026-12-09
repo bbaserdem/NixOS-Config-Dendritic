@@ -54,6 +54,14 @@
       };
       provides.zotero = {
         name = "documents/zotero";
+        # TODO: Remove exception once zotero version bump obsoletes this
+        nixos = {...}: {
+          config = {
+            nixpkgs.config.permittedInsecurePackages = [
+              "firefox-esr-140-bin-unwrapped-140.17.0esr"
+            ];
+          };
+        };
         provides.to-users = {
           host,
           user,

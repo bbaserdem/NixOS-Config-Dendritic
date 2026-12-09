@@ -106,7 +106,7 @@
         # Fan control module
         hardware.fw-fanctrl = {
           enable = true;
-          config = {
+          settings = {
             # Builtins: laziest | lazy | medium | agile | very-agile | deaf | aeolus
             defaultStrategy = "lazy";
             strategyOnDischarging = "laziest";

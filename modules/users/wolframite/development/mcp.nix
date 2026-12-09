@@ -1,15 +1,9 @@
 # Configuring AI tools
-{inputs, ...}: {
+{...}: {
   den = {
     # Set aspect default
-    schema.user = {
-      config,
-      lib,
-      ...
-    }: {
-      config = lib.mkIf (config.name == "wolframite") {
-        agents.spinners = "kaomoji";
-      };
+    users.wolframite.agents = {
+      spinners = "kaomoji";
     };
   };
 
