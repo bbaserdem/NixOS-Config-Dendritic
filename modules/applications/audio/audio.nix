@@ -86,6 +86,21 @@
           };
         };
       };
+      provides.strawberry = {
+        name = "audio/strawberry";
+        provides.to-users = {
+          host,
+          user,
+        }: {
+          name = "audio/strawberry(${user.userName}@${host.name})";
+          # Modules to load for full audio management collection
+          homeManager = {...}: {
+            imports = [
+              inputs.self.modules.homeManager.strawberry
+            ];
+          };
+        };
+      };
       provides.musescore = {
         name = "audio/musescore";
         provides.to-users = {
@@ -151,6 +166,15 @@
       };
 
       # Audio apps
+      strawberry = {pkgs, ...}: {
+        key = "strawberry#homeManager";
+        config = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
+          # Install these apps to userspace
+          home.packages = with pkgs; [
+            strawberry # Music playback
+          ];
+        };
+      };
       tenacity = {pkgs, ...}: {
         key = "tenacity#homeManager";
         config = {

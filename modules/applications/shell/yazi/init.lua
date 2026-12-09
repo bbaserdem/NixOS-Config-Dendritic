@@ -1,7 +1,7 @@
 -- Yazi Lua config bundled by nix-wrapper-modules.
 
 require("full-border"):setup({
-  type = ui.Border.ROUNDED,
+  set = "rounded",
 })
 
 require("git"):setup({

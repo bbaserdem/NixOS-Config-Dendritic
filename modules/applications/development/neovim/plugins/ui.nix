@@ -42,7 +42,8 @@
           kanagawa-nvim
           material-nvim
           melange-nvim
-          nightfox-nvim
+          # TODO: Check if fixed, and stop the override
+          (nightfox-nvim.overrideAttrs {nvimSkipModules = ["nightfox.lib.vim.init"];})
           onedark-nvim
         ];
       };

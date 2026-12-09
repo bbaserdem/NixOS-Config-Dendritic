@@ -7,9 +7,10 @@
         audio
         audio._.tenacity
         audio._.musescore
-        audio._.beets
         audio._.fluidsynth
+        audio._.strawberry
         audio._.mpd
+        audio._.rescrobbled
         # Desktop apps
         desktop._.keepassxc
         desktop._.kdeconnect

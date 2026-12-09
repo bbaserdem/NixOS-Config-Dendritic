@@ -1,4 +1,5 @@
 # Configuring MPD defaults
+# TODO: Redo this module
 {
   inputs,
   lib,
@@ -21,7 +22,6 @@
             imports = with inputs.self.modules.homeManager; [
               mpd-settings
               mpd-ncmpcpp
-              mpd-listenbrainz
               mpd-gui
             ];
             config = {
