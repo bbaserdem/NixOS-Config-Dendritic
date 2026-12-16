@@ -16,8 +16,11 @@
             clearUrls.enable = true;
             copyUserUrls.enable = true;
             onePingPerDm.enable = true;
-            usrbg.enable = true;
-            alwaysAnimate.enable = true;
+            alwaysAnimate = {
+              enable = true;
+              serverBanners = false;
+              nameplates = false;
+            };
             alwaysExpandRoles.enable = true;
             alwaysTrust.enable = true;
             anonymiseFileNames.enable = true;
@@ -28,9 +31,15 @@
             betterSettings.enable = true;
             betterUploadButton.enable = true;
             biggerStreamPreview.enable = true;
-            consoleJanitor.enable = true;
+            consoleJanitor = {
+              enable = true;
+              disableLoggers = true;
+            };
             copyFileContents.enable = true;
-            fakeNitro.enable = true;
+            fakeNitro = {
+              enable = true;
+              enableStreamQualityBypass = false;
+            };
             fixImagesQuality.enable = true;
             noTypingAnimation.enable = true;
             noUnblockToJump.enable = true;
@@ -39,10 +48,37 @@
             readAllNotificationsButton.enable = true;
             reverseImageSearch.enable = true;
             serverInfo.enable = true;
-            showHiddenChannels.enable = true;
             silentTyping.enable = true;
             voiceDownload.enable = true;
             voiceMessages.enable = true;
+            # Disable promos
+            questify = {
+              enable = true;
+              disableQuestsEverything = true;
+              disableSponsoredBanner = true;
+            };
+            # Youtube embeds
+            betterYouTubeEmbeds = {
+              enable = true;
+              blockAds = true;
+              fixBlockedEmbeds = true;
+            };
+            # Disable analytics
+            noTrack = {
+              enable = true;
+              disableAnalytics = true;
+              allowBadgeTracking = true;
+            };
+            crashHandler = {
+              enable = true;
+              attemptToPreventCrashes = true;
+            };
+            # Disable shit features
+            declutter = {
+              enable = true;
+              removeNameplate = false;
+              removeDisplayNameStyles = false;
+            };
           };
         };
       };
