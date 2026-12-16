@@ -187,7 +187,7 @@
                     && (pkgs.stdenv.hostPlatform.system == "x86_64-linux")
                   )
                   {
-                    package = pkgs.steamWithMillenium;
+                    package = pkgs.steamWithMillennium;
                   }
                 )
               ];
