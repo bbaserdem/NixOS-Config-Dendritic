@@ -15,14 +15,6 @@
         nixpkgs.follows = "nixpkgs";
       };
     };
-    # TODO: There is a bug with non-deterministic hash of bun
-    # Locking this for now; but when this is fixed this should be undone
-    millennium = {
-      url = "github:SteamClientHomebrew/Millennium/fb75bf7629562474a7a4cc06a03bb827de28a601?dir=packages/nix";
-      inputs = {
-        nixpkgs.follows = "nixpkgs";
-      };
-    };
   };
 
   # Den wiring for steam
@@ -190,10 +182,12 @@
                 }
                 (
                   lib.mkIf
-                  (host.gaming.steam.millennium
-                    && (pkgs.stdenv.hostPlatform.system == "x86_64-linux"))
+                  (
+                    host.gaming.steam.millennium
+                    && (pkgs.stdenv.hostPlatform.system == "x86_64-linux")
+                  )
                   {
-                    package = inputs.millennium.packages."${pkgs.stdenv.hostPlatform.system}".millennium-steam;
+                    package = pkgs.steamWithMillenium;
                   }
                 )
               ];
