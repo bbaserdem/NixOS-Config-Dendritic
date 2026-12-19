@@ -59,7 +59,7 @@ List of things to quickly go through are;
 - KeePassXC db unlock, and browser integration.
 - Login to mozilla sync, google chrome etc.
 
-## Quirks
+## Attributes
 
 ### AI Features
 

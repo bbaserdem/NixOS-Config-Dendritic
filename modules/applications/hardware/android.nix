@@ -95,7 +95,7 @@
               inputs.self.modules.nixos.android-droidcam
             ];
           };
-          # Emit port quirk for opening access for droidcam
+          # Emit port attribute for opening access for droidcam
           local-ports = [
             {
               port = 4747;

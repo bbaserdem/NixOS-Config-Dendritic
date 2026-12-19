@@ -21,13 +21,13 @@
           lib.optional
           user.syncthing.enable
           (den.lib.policy.include den.aspects.syncthing._.user-node);
-        # Quirk collection policy
+        # Attribute collection policy
         user-node-device-collection = {user, ...}:
           lib.optional
           user.syncthing.enable
           ( # Collect all relevant devices across the fleet to this scope
             den.lib.policy.pipe.from
-            den.quirks.syncthing-devices
+            den.attributes.syncthing-devices
             [
               (
                 den.lib.policy.pipe.collectAll
@@ -163,7 +163,7 @@
                     # Set cookie path location to stop clashes
                     gui.sessionCookiePath = "/${user.userName}/";
 
-                    # Device list, pulled from quirk
+                    # Device list, pulled from attribute
                     devices =
                       syncthing-devices
                       |> lib.lists.unique

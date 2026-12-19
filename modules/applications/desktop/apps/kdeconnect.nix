@@ -10,7 +10,7 @@
             inputs.self.modules.nixos.kdeconnect-settings
           ];
         };
-        # Open the required ports through our quirk
+        # Open the required ports through our attribute
         local-ports = [
           {
             proto = "all";

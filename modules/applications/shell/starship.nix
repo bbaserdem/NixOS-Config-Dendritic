@@ -51,7 +51,11 @@
   # Modules
   flake.modules = {
     # Generic for both nixos and *home-manager*
-    generic.shell-starship = {pkgs, ...}: {
+    generic.shell-starship = {
+      pkgs,
+      lib,
+      ...
+    }: {
       key = "shell-starship#generic";
       config = {
         programs.starship = {
@@ -64,7 +68,24 @@
           ];
           settings = {
             follow_symlinks = true;
-            format = "$shell$all";
+            # TODO: replace format with "$shell$all" once vcs module is default
+            format = lib.concatStrings [
+              # Shell icon module; if enabled
+              "$shell"
+              # Starship 1.28's $all doesn't use vcs module; we redefine it here
+              "$username$hostname$localip$shlvl$singularity$kubernetes$nats"
+              "$directory$vcsh$vcs"
+              "$docker_context$package"
+              "$bun$c$cmake$cobol$cpp$daml$dart$deno$dotnet$elixir$elm$erlang"
+              "$fennel$fortran$gleam$golang$gradle$haskell$haxe$helm$java$julia"
+              "$kotlin$lua$maven$mojo$nim$nodejs$ocaml$odin$opa$perl$php$pulumi"
+              "$purescript$python$quarto$raku$rlang$red$ruby$rust$scala$solidity"
+              "$swift$terraform$typst$vlang$vagrant$xmake$zig$buf"
+              "$guix_shell$nix_shell$conda$pixi$meson$spack$memory_usage"
+              "$aws$gcloud$openstack$azure$scaleway$direnv$env_var$mise$crystal"
+              "$custom$sudo$cmd_duration$line_break$jobs$battery$time$status"
+              "$container$netns$os$character"
+            ];
             # Shell icons; though I think I prefer not having this
             shell = {
               disabled = true;
@@ -106,9 +127,8 @@
             };
             vcs = {
               disabled = false;
-              # TODO: include jj when this feature is in
               order = [
-                # "jj"
+                "jj"
                 "git"
                 "hg"
                 "pijul"

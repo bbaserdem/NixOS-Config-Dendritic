@@ -1,12 +1,12 @@
-# Networking setup for global quirks collecting information
+# Networking setup for global attributes collecting information
 {
   den,
   lib,
   ...
 }: {
   den = {
-    quirks = {
-      # Registry quirk for local services
+    attributes = {
+      # Registry attribute for local services
       local-web.description = "Host-local DNS records for local services.";
       local-ports.description = "Host-local port registry.";
       # Derived; it's one attrset that houses info on what should be available
@@ -82,20 +82,20 @@
           expose-local-network-records = {...}: [
             (
               den.lib.policy.pipe.from
-              den.quirks.local-web
+              den.attributes.local-web
               [den.lib.policy.pipe.expose]
             )
             (
               den.lib.policy.pipe.from
-              den.quirks.local-ports
+              den.attributes.local-ports
               [den.lib.policy.pipe.expose]
             )
           ];
-          # From the records; create a new quirk that will house one standart attrset
+          # From the records; create a new attribute that will house one standart attrset
           normalize-local-pages = {...}: [
             (
               den.lib.policy.pipe.from
-              den.quirks.local-web
+              den.attributes.local-web
               [
                 (
                   den.lib.policy.pipe.for

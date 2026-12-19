@@ -144,7 +144,7 @@
         );
 
       provides.steam = {
-        # TODO: Dispatch port settings through our quirk as well
+        # TODO: Dispatch port settings through our attribute as well
         name = "gaming/steam";
         # Steam modules for system
         nixos = {...}: {

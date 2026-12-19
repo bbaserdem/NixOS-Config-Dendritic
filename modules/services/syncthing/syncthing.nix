@@ -1,12 +1,12 @@
 # Syncthing; configuration entry file
 {lib, ...}: {
   den = {
-    # Quirk for collecting device information across the entire fleet
-    quirks = {
+    # Attribute for collecting device information across the entire fleet
+    attributes = {
       syncthing-devices.description = ''
         Registered syncthing devices. (Collected with provenance)
 
-        This quirk should contain all nodes with provenance info
+        This attribute should contain all nodes with provenance info
         Each entry should have the following info;
         - label: internal device name used
         - name: the device name used by syncthing
@@ -17,7 +17,7 @@
       syncthing-folders.description = ''
         Registered syncthing folders (collected with provenance)
 
-        Each node will emit to this quirk every folder it wants to sync, except the global sync entry.
+        Each node will emit to this attribute every folder it wants to sync, except the global sync entry.
         Each entry should have the following info;
         - type: A metadata to distinguish which type of folder is this.
         - (mediaDir): For media type folders; the media directory attrset key.

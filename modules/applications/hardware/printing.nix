@@ -49,7 +49,7 @@
             inputs.self.modules.nixos.cups-settings
           ];
         };
-        # TODO: Open firewall with our quirk
+        # TODO: Open firewall with our attribute
       };
     };
   };

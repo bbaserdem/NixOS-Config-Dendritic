@@ -1,4 +1,4 @@
-# Syncthing; folder information is collected in a quirk
+# Syncthing; folder information is collected in a attribute
 {
   den,
   lib,
@@ -126,7 +126,7 @@
           user.syncthing.enable
           ( # Collect all relevant folders across the fleet to this scope
             den.lib.policy.pipe.from
-            den.quirks.syncthing-folders
+            den.attributes.syncthing-folders
             [
               (
                 den.lib.policy.pipe.collectAll
@@ -252,7 +252,7 @@
           # Collision protection
           name = "syncthing/user-node/media-folders(${user.userName}@${host.name})";
 
-          # Emit our nodes' folders to the folders quirk
+          # Emit our nodes' folders to the folders attribute
           syncthing-folders = {lib, ...}:
             if user.mediaDirs == null
             then []
@@ -260,7 +260,7 @@
               user.mediaDirs
               |> lib.filterAttrs (_: dir: dir.sync.enable)
               |> lib.mapAttrsToList (name: dir: {
-                # Required metadata, quirk resolution will use this info
+                # Required metadata, attribute resolution will use this info
                 type = "media";
                 # Media type folders should just pass through their mediaDir option
                 # And their location
@@ -287,27 +287,27 @@
               ))
               # Morph into an attrset keyed by folder id
               |> builtins.groupBy (q: q.source.user.mediaDirs."${q.value.mediaDir}".sync.id)
-              # We have <id> = [ {folderquirk1} {folderquirk2}]
-              # Morph each quirk list to valid syncthing setttings
+              # We have <id> = [ {folderattribute1} {folderattribute2}]
+              # Morph each attribute list to valid syncthing setttings
               |> lib.mapAttrs (id: mediaList: (
                 let
-                  refQuirk = builtins.head mediaList;
-                  refFolder = refQuirk.source.user.mediaDirs.${refQuirk.value.mediaDir};
-                  localQuirk =
+                  refAttribute = builtins.head mediaList;
+                  refFolder = refAttribute.source.user.mediaDirs.${refAttribute.value.mediaDir};
+                  localAttribute =
                     lib.findFirst
                     (q: q.source.host.name == host.name)
                     null
                     mediaList;
                   localFolder =
-                    if localQuirk != null
-                    then localQuirk.source.user.mediaDirs.${localQuirk.value.mediaDir}
+                    if localAttribute != null
+                    then localAttribute.source.user.mediaDirs.${localAttribute.value.mediaDir}
                     else null;
                 in (
                   {
                     # Redundant, but make it explicit
                     inherit id;
                     # Inherit joint values
-                    inherit (refQuirk.value) mediaDir;
+                    inherit (refAttribute.value) mediaDir;
                     inherit (refFolder.sync) label;
                     # List of nodes this folder is shared with
                     devices = lib.mkDefault (
@@ -324,7 +324,7 @@
                     path =
                       if localFolder != null
                       then "${user.homeDirectory}/${localFolder.location}"
-                      else "~/Syncthing/${flib.capitalize refQuirk.value.mediaDir}";
+                      else "~/Syncthing/${flib.capitalize refAttribute.value.mediaDir}";
                   }
                   // (lib.optionalAttrs (localFolder != null) {
                     # Get additional data

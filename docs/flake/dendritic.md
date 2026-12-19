@@ -81,7 +81,7 @@ Den managed the generation pipeline, and just imports `flake-parts` modules
 in aspects as configuration.
 
 When the configuration depends on den context, or we can use den machinery
-(quirks, custom classes, etc.) we inline them in den aspects.
+(attributes, custom classes, etc.) we inline them in den aspects.
 
 ### Systems
 

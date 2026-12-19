@@ -48,7 +48,7 @@
           homeManager = {pkgs, ...}: {
             home.packages = [pkgs.local.system-docs];
           };
-          # Emit to host quirk. {pkgs, ...}: is emitted as a function
+          # Emit to host attribute. {pkgs, ...}: is emitted as a function
           local-web = {
             service = "system-docs";
             # Emit from package

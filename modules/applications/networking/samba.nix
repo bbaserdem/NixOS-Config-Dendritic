@@ -105,7 +105,7 @@
       # Aspect
       provides.samba = {
         name = "networking/samba";
-        # TODO: Do ports with our quirk as well
+        # TODO: Do ports with our attribute as well
         nixos = {...}: {
           imports = [
             inputs.self.modules.nixos.samba

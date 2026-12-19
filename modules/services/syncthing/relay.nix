@@ -45,7 +45,7 @@
             inputs.self.modules.nixos.syncthing-relay
           ];
         };
-        # TODO: Use quirk to open ports
+        # TODO: Use attribute to open ports
       };
     };
   };

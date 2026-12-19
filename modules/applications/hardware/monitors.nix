@@ -6,12 +6,12 @@
 }: {
   # Dispatch modules in aspect
   den = {
-    # Quirk for collecting the monitor info
-    quirks.monitors.description = "Monitor records across fleet";
+    # Attribute for collecting the monitor info
+    attributes.monitors.description = "Monitor records across fleet";
 
     # Host schema; register monitor info
     schema.host = {
-      includes = [den.aspects.hardware.policies.monitor-quirk-pipe];
+      includes = [den.aspects.hardware.policies.monitor-attribute-pipe];
       # Monitor registry for hosts
       options.hardware = lib.mkOption {
         type = lib.types.submodule {
@@ -58,13 +58,13 @@
       };
     };
 
-    # Aspect; dispatch host info to quirk
+    # Aspect; dispatch host info to attribute
     aspects.hardware = {
-      # Fleet wide quirk sharing policy for monitors
-      policies.monitor-quirk-pipe = {...}: [
+      # Fleet wide attribute sharing policy for monitors
+      policies.monitor-attribute-pipe = {...}: [
         (
           den.lib.policy.pipe.from
-          den.quirks.monitors
+          den.attributes.monitors
           [
             (
               den.lib.policy.pipe.collectAll

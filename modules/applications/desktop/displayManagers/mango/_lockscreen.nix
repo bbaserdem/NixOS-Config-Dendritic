@@ -2,11 +2,11 @@
 # (underscore prefix to prevent auto-loading by import-tree)
 # Complex function; so pulled out of module.
 {
-  monitor, # Quirk element
+  monitor, # attribute element
   lib, # Need this from the invocation
 }: let
   # The exported layout's design frame.
-  # Each output will receive a instance instead of Noctalia's non-uniform center remap.
+  # Each output will receive an instance instead of Noctalia's nonuniform center remap.
   reference = {
     width = 2256.0;
     height = 1504.0;
@@ -22,7 +22,7 @@
     "network"
   ];
 
-  # Output determined from quirk
+  # Output determined from attribute
   outputId = "${monitor.parent}-${monitor.id}";
   width = assert lib.assertMsg
   (monitor.d != null)
