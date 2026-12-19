@@ -52,6 +52,11 @@
                         "intel"
                       ]);
                     };
+                    bootvine = lib.mkOption {
+                      description = "Whether to use bootvine (prettier log) during boot.";
+                      default = false;
+                      type = lib.types.bool;
+                    };
                     grub = lib.mkOption {
                       description = "GRUB options";
                       default = {};
@@ -130,6 +135,11 @@
               (host.boot.microcode != null)
               (den.lib.policy.include den.aspects.system._.nixos._.microcode)
             )
+            ++ (
+              lib.optional
+              host.boot.bootvine
+              (den.lib.policy.include den.aspects.system._.nixos._.bootvine)
+            )
           );
 
         # Bootloader implementation base aspect
@@ -141,6 +151,16 @@
               config = {
                 hardware.cpu.${host.boot.microcode}.updateMicrocode = true;
               };
+            };
+          };
+
+          # Pretty list to show for boot screen
+          bootvine = {host}: {
+            name = "system/nixos/bootvine(@${host.name})";
+            nixos = {...}: {
+              imports = [
+                inputs.self.modules.nixos.bootvine
+              ];
             };
           };
 
@@ -307,6 +327,14 @@
           enable = true;
           efiSupport = true;
         };
+      };
+    };
+    # Bootvine
+    bootvine = {...}: {
+      key = "bootvine#nixos";
+      config = {
+        services.bootvine.enable = true;
+        boot.consoleLogLevel = 3;
       };
     };
     # Systemd-boot

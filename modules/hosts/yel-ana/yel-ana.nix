@@ -24,6 +24,7 @@
       boot = {
         configurationLimit = 5;
         loader = "limine";
+        bootvine = true;
       };
 
       # Shell settings

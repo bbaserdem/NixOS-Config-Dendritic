@@ -84,9 +84,6 @@
             transparent = true;
             disableMinSize = true;
           };
-
-          # TODO: Needed for stylix; remove when fixed
-          discord.equicord.enable = true;
         };
       };
     };
