@@ -17,7 +17,8 @@ in {
     # Establish defaults for wolframite user
     users.wolframite.mediaDirs.${dirName} = {
       sync = {
-        enable = lib.mkDefault true;
+        # TODO: We are working on this; turn off for now
+        enable = lib.mkDefault false;
         ignore = {
           external = lib.mkDefault false;
           text = ''
@@ -36,14 +37,14 @@ in {
     hosts =
       {
         erlik = {
-          enable = true;
+          enable = false;
           ignore.text = mobileStignore;
         };
-        yertengri = {enable = true;};
-        od-ata = {enable = true;};
-        yel-ana = {enable = true;};
+        yertengri = {enable = false;};
+        od-ata = {enable = false;};
+        yel-ana = {enable = false;};
         su-ana = {
-          enable = true;
+          enable = false;
           ignore.text = mobileStignore;
         };
       }
