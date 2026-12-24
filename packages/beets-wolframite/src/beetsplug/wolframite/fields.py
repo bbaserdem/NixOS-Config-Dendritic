@@ -8,7 +8,6 @@ from functools import wraps
 import mediafile
 from beets import library
 from beets.dbcore import types
-from beets.library import Album
 from beets.plugins import BeetsPlugin
 
 
@@ -94,8 +93,8 @@ def _install_item_store_compatibility() -> None:
         finally:
             item._dirty.update(deferred)
 
-    setattr(store, "_wolframite_flexible_fields", True)
-    setattr(library.Item, "store", store)
+    store._wolframite_flexible_fields = True
+    library.Item.store = store
 
 
 def _install_album_store_compatibility() -> None:
@@ -121,33 +120,5 @@ def _install_album_store_compatibility() -> None:
         finally:
             album._dirty.update(deferred)
 
-    setattr(store, "_wolframite_flexible_fields", True)
-    setattr(library.Album, "store", store)
-
-
-def sync_item_fields_to_album(album: Album) -> set[str]:
-    """Rebuild album copies from unanimous item values."""
-    items = list(album.items())
-    if not items:
-        return set()
-
-    changed = set()
-    for field in ALBUM_TYPES:
-        values = [item.get(field, with_album=False) for item in items]
-        if field == "mood":
-            values = [sorted(value or []) for value in values]
-        unanimous = all(current == values[0] for current in values)
-        value = values[0] if unanimous else None
-        null = ALBUM_TYPES[field].null
-
-        if value is None or value == null:
-            if field in album:
-                del album[field]
-                changed.add(field)
-        elif album.get(field) != value:
-            album[field] = value
-            changed.add(field)
-
-    if changed:
-        album.store(inherit=False)
-    return changed
+    store._wolframite_flexible_fields = True
+    library.Album.store = store

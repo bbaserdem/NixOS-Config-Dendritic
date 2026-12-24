@@ -101,7 +101,7 @@ def division(item: Any) -> str:
         return "Live"
     if (
         _has_albumtype(albumtypes, "mixtape")
-        or _has_albumtype(albumtypes, "street")
+        or _has_albumtype(albumtypes, "mixtape/street")
         or _has_albumtype(albumtypes, "demo")
     ):
         return "Demos"
@@ -115,15 +115,6 @@ def division(item: Any) -> str:
         return "Compilations"
 
     return ""
-
-
-def tdot(text: str) -> str:
-    """Parse trailing dots in path components."""
-    text = text.rstrip()
-    if text.endswith("."):
-        return f"{text}_"
-
-    return text
 
 
 def _get(item: Any, key: str, default: Any = None) -> Any:

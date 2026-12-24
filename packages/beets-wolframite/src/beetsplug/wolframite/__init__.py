@@ -18,13 +18,9 @@ class WolframitePlugin(BeetsPlugin):
     def __init__(self) -> None:
         super().__init__()
 
-        self._library_revision = None
         self._updated_alternatives: set[str] = set()
-        self.register_listener("album_imported", self._sync_imported_album_fields)
-        self.register_listener("library_opened", self._record_library_revision)
-        self.register_listener("cli_exit", self._sync_changed_album_fields)
         self.register_listener(
-            cast(Any, "alternatives.collection_updated"),
+            cast(Any, "alternatives.item_updated"),
             self._queue_alternative_playlists,
         )
 
@@ -38,19 +34,6 @@ class WolframitePlugin(BeetsPlugin):
         self.album_template_fields["albumdate"] = templates.date
         self.album_template_fields["artistinitial"] = templates.initial
         self.album_template_fields["albumdivision"] = templates.division
-        self.template_funcs["tdot"] = templates.tdot
-
-    def _sync_imported_album_fields(self, lib, album) -> None:
-        fields.sync_item_fields_to_album(album)
-
-    def _record_library_revision(self, lib) -> None:
-        self._library_revision = lib.revision
-
-    def _sync_changed_album_fields(self, lib) -> None:
-        if self._library_revision is None or lib.revision == self._library_revision:
-            return
-        for album in lib.albums():
-            fields.sync_item_fields_to_album(album)
 
     def _queue_alternative_playlists(self, collection: str, **_kwargs) -> None:
         self._updated_alternatives.add(collection)

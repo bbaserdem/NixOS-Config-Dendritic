@@ -74,7 +74,7 @@ def test_initial_falls_back_to_track_artist() -> None:
         (FakeItem(albumtypes=["remix"], albumartist="Artist"), "Remixes"),
         (FakeItem(albumtypes=["live"], albumartist="Artist"), "Live"),
         (FakeItem(albumtypes=["mixtape"], albumartist="Artist"), "Demos"),
-        (FakeItem(albumtypes=["street"], albumartist="Artist"), "Demos"),
+        (FakeItem(albumtypes=["mixtape/street"], albumartist="Artist"), "Demos"),
         (FakeItem(albumtypes=["demo"], albumartist="Artist"), "Demos"),
         (FakeItem(albumtypes=["interview"], albumartist="Artist"), "Streams"),
         (FakeItem(albumtypes=["broadcast"], albumartist="Artist"), "Streams"),
@@ -87,16 +87,3 @@ def test_initial_falls_back_to_track_artist() -> None:
 )
 def test_division(item: FakeItem, expected: str) -> None:
     assert templates.division(item) == expected
-
-
-@pytest.mark.parametrize(
-    ("text", "expected"),
-    [
-        ("Album", "Album"),
-        ("Album.", "Album._"),
-        ("Album. ", "Album._"),
-        ("", ""),
-    ],
-)
-def test_tdot(text: str, expected: str) -> None:
-    assert templates.tdot(text) == expected

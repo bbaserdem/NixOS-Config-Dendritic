@@ -1,8 +1,6 @@
 from __future__ import annotations
 
-from beets import config
 from beets.dbcore import types
-from beets.library import Item, Library
 
 from beetsplug.wolframite import fields
 
@@ -34,26 +32,3 @@ def test_mood_mp3_field_splits_id3v23_values() -> None:
         if isinstance(style, fields.mediafile.MP3ListDescStorageStyle)
     )
     assert mp3_style.split_v23
-
-
-def test_album_fields_rebuild_from_items(tmp_path) -> None:
-    config.add(
-        {
-            "timeout": 5.0,
-            "create_backup_before_migrations": False,
-            "replace": {},
-            "sort_item": [],
-            "sort_album": [],
-        }
-    )
-    item = Item(path=tmp_path / "track.flac", collection="Archive")
-    library = Library(
-        path=tmp_path / "library.db",
-        directory=str(tmp_path / "music"),
-    )
-    album = library.add_album([item])
-
-    changed = fields.sync_item_fields_to_album(album)
-
-    assert "collection" in changed
-    assert album.get("collection") == "Archive"

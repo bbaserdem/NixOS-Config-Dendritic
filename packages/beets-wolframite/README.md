@@ -11,12 +11,21 @@ items and albums.
 `collection`, `mood`, and `introducer` also round-trip through media-file tags.
 `lossy` is database-only because it controls generated alternatives subsets.
 
+## Templates
+
+- `$tracknumber`: disc-aware, padded track number.
+- `$trackdate`, `$albumdate`: most specific of `YYYY`, `YYYY-MM`, `YYYY-MM-DD`.
+- `$artistinitial`: initial bucket of the album artist, `@` for various artists.
+- `$division`, `$albumdivision`: one subdirectory per album, chosen from `albumtypes`;
+  - Singles
+  - EPs
+  - Remixes
+  - Live
+  - Demos
+  - Streams
+  - Compilations
+
 ## Alternatives playlists
 
-The packaged beets-alternatives plugin emits a collection-complete event after
-every update. The Wolframite plugin then copies every main-library M3U into the
-updated alternatives directory, removes unavailable tracks, and substitutes
-the paths recorded in `alt.<collection>` for converted or linked files.
-
-Generated alternatives playlists have collection-specific ownership markers.
-Stale generated playlists are removed without deleting unrelated M3U files.
+After beets-alternatives updates a collection, the plugin also creates m3u copies
+from the existing playlists to the target directory.

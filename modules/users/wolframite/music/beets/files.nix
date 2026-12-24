@@ -35,8 +35,8 @@
           # Organize by artist initial; defined in user plugin
           "\${artistinitial}"
           "/"
-          # Use album artists, remove trailing dot (from user plugin)
-          "%tdot{%the{\${albumartist}}}"
+          # Use album artists
+          "%the{%the{\${albumartist}}}"
           "/"
         ];
         # Main track naming for album tracks
@@ -45,7 +45,7 @@
           "%if{\${albumdivision},\${albumdivision}/}"
           # Album subdirectory
           "%if{\${albumdate},[\${albumdate}] }"
-          "%tdot{\${album}%aunique{albumartist album,albumdisambig}}"
+          "\${album}%aunique{albumartist album,albumdisambig}"
           "/"
           # File naming; dynamic track number provided by user plugin
           "%if{\${tracknumber},\${tracknumber}. }"
@@ -85,6 +85,7 @@
         "\\\\" = "⍀";
         "\\.\\.\\." = "…"; # Other replacements
         "&" = "＆";
+        "\\.\\s*\$" = "._"; # Trailing dot (and space after it)
       };
     };
   };

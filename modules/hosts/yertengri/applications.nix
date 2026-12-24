@@ -5,6 +5,7 @@
       includes = with den.aspects; [
         # Audio applications
         audio
+        audio._.beets
         audio._.tenacity
         audio._.musescore
         audio._.fluidsynth
